@@ -1,0 +1,10 @@
+
+train: ./data/dataset/images/train/  # 118287 images
+val: ./data/dataset/images/test/  # 5000 images
+test: ./data/dataset/images/val/  # 20288 of 40670 images, submit to https://competitions.codalab.org/competitions/20794
+
+# number of classes
+nc: 3
+
+# class names
+names: [ 'car','motorcycle','bicycle' ]
