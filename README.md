@@ -1,3 +1,43 @@
+# Automatic Vehicle Identification
+
+Detects cars, motorcycles and bicycles in images and video. The model is trained with YOLOv7; this repo is based on the [official YOLOv7 code](https://github.com/WongKinYiu/yolov7).
+
+## What's different from the original
+
+- `data/transportation.yaml`: dataset config with 3 classes (`car`, `motorcycle`, `bicycle`)
+- Training and detection commands set up for this dataset (below)
+
+## Dataset
+
+Put images and YOLO-format labels under:
+
+```text
+data/dataset/
+├── images/{train,val,test}/
+└── labels/{train,val,test}/
+```
+
+The dataset itself isn't included in this repo.
+
+## Train
+
+Download `yolov7.pt` from the [YOLOv7 releases](https://github.com/WongKinYiu/yolov7/releases), then:
+
+```bash
+pip install -r requirements.txt
+python train.py --workers 8 --device 0 --batch-size 16 --data data/transportation.yaml --img 640 640 --cfg cfg/training/yolov7.yaml --weights yolov7.pt --name vehicle --hyp data/hyp.scratch.p5.yaml
+```
+
+## Detect
+
+```bash
+python detect.py --weights runs/train/vehicle/weights/best.pt --conf 0.25 --img-size 640 --source your_video.mp4
+```
+
+---
+
+Everything below is the original YOLOv7 README.
+
 # Official YOLOv7
 
 Implementation of paper - [YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors](https://arxiv.org/abs/2207.02696)
